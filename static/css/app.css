@@ -1,0 +1,19 @@
+/* RNF04: alvos de toque de pelo menos 48 px, contraste alto, foco visível. Sem estilos inline (CSP). */
+body { font-size: 1.0625rem; }
+.btn, .form-control, .form-select { min-height: 48px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 500; }
+.btn-menu { min-height: 56px; width: 100%; justify-content: flex-start; padding: 0 1rem; font-size: 1.0625rem; }
+.btn-salvar { min-height: 52px; width: 100%; }
+.form-check-input { width: 1.5rem; height: 1.5rem; margin-top: 0; }
+.form-check-label { padding-left: .5rem; }
+:focus-visible { outline: 3px solid #0b5ed7; outline-offset: 2px; }
+.pular-para-conteudo { position: absolute; left: -999px; top: 0; background: #fff; padding: .75rem 1rem; z-index: 10; }
+.pular-para-conteudo:focus { left: 0; }
+.cartao-tela { max-width: 480px; margin: 0 auto; }
+.linha-crianca { border-top: 1px solid #dee2e6; padding: .75rem 0; }
+.opcoes-presenca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.opcoes-presenca .btn { padding-left: .25rem; padding-right: .25rem; font-size: .9rem; border-width: 2px; }
+.btn-check:checked + .btn { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
+.alerta-duplicidade { border-width: 2px; }
+.acoes-empilhadas { display: grid; gap: .5rem; }
+.tabela-rolavel { overflow-x: auto; }

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<h1 class="h4 mb-1">Olá, {{ user.primeiro_nome }}{% if user.eh_gestor %} (gestor){% else %} (professor){% endif %}</h1>
+<p class="text-secondary mb-4">O que você quer fazer hoje?</p>
+<div class="acoes-empilhadas">
+  <a class="btn btn-dark btn-menu" href="{% url 'chamada_turmas' %}">Chamada</a>
+  {% if user.eh_gestor %}
+    <a class="btn btn-outline-dark btn-menu" href="{% url 'matricula_nova' %}">Nova matrícula</a>
+    <a class="btn btn-outline-dark btn-menu" href="{% url 'relatorio' %}">Relatório</a>
+  {% endif %}
+</div>
+{% endblock %}

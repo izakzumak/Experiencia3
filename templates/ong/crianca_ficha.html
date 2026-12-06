@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Ficha{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-2" href="{% url 'inicio' %}">‹ Voltar ao início</a>
+<h1 class="h4 mb-3">Ficha: {{ crianca.nome }}</h1>
+<dl class="mb-4">
+  <dt>Data de nascimento</dt><dd>{{ crianca.data_nascimento|date:"d/m/Y" }}</dd>
+  <dt>Responsável</dt><dd>{{ crianca.responsavel.nome }} ({{ crianca.responsavel.parentesco }})</dd>
+  <dt>Telefone</dt><dd>{{ crianca.responsavel.telefone }}</dd>
+  <dt>Situação</dt><dd>{% if crianca.ativa %}Ativa{% else %}Inativa{% endif %}</dd>
+</dl>
+<h2 class="h5">Matrículas</h2>
+<ul>
+  {% for m in matriculas %}<li>{{ m.turma }}: {{ m.get_status_display }} desde {{ m.data_inicio|date:"d/m/Y" }}</li>
+  {% empty %}<li>Nenhuma matrícula.</li>{% endfor %}
+</ul>
+{% endblock %}

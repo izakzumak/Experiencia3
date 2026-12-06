@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Nova matrícula{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-2" href="{% url 'inicio' %}">‹ Voltar ao início</a>
+<h1 class="h4 mb-3">Nova matrícula</h1>
+
+{% if duplicada %}
+<div class="alert alert-warning alerta-duplicidade" role="alert" id="alerta-duplicidade" tabindex="-1">
+  <p class="fw-bold mb-1">⚠ Criança já cadastrada</p>
+  <p class="mb-3">{{ duplicada.nome }}, nascida em {{ duplicada.data_nascimento|date:"d/m/Y" }}.</p>
+  <div class="acoes-empilhadas">
+    <a class="btn btn-outline-dark" href="{% url 'crianca_ficha' duplicada.pk %}">Ver ficha</a>
+    <button type="submit" form="form-matricula" name="confirmar_duplicidade" value="1" class="btn btn-warning">Cadastrar mesmo assim (outra criança)</button>
+  </div>
+</div>
+{% endif %}
+
+<form method="post" id="form-matricula" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  {% for campo in form %}
+    {% if campo.name == 'consentimento' %}
+      <div class="form-check d-flex align-items-start mb-4 ps-0">
+        {{ campo }}
+        <label class="form-check-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      </div>
+      {% for erro in campo.errors %}<div class="text-danger mb-3" role="alert">{{ erro }}</div>{% endfor %}
+    {% else %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% for erro in campo.errors %}<div class="text-danger mt-1" role="alert">{{ erro }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  <button type="submit" class="btn btn-dark btn-salvar">Salvar matrícula</button>
+</form>
+{% endblock %}

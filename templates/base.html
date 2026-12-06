@@ -1,0 +1,33 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Sal da Terra{% endblock %} · Sal da Terra</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="bg-body-tertiary">
+  <a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="bg-white border-bottom">
+    <div class="container cartao-tela py-3 d-flex align-items-center justify-content-between">
+      <a class="fw-semibold text-decoration-none text-body" href="{% url 'inicio' %}">ONG Sal da Terra</a>
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+        <button type="submit" class="btn btn-outline-secondary">Sair</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <main id="conteudo" class="container cartao-tela py-4">
+    {% if messages %}
+      {% for mensagem in messages %}
+        <div class="alert {% if mensagem.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="alert">
+          <strong>{% if mensagem.tags == 'error' %}Atenção:{% else %}Pronto:{% endif %}</strong> {{ mensagem }}
+        </div>
+      {% endfor %}
+    {% endif %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

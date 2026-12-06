@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Chamada{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-2" href="{% url 'inicio' %}">‹ Voltar ao início</a>
+<h1 class="h4 mb-3">Chamada: {{ turma.nome }} ({{ turma.get_turno_display }})</h1>
+
+<form method="get" class="mb-3">
+  <label class="form-label fw-semibold" for="data">Data da aula</label>
+  <div class="d-flex gap-2">
+    <input type="date" id="data" name="data" class="form-control" value="{{ data_aula|date:'Y-m-d' }}" max="{{ hoje|date:'Y-m-d' }}" required>
+    <button type="submit" class="btn btn-outline-secondary">Abrir</button>
+  </div>
+</form>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="data" value="{{ data_aula|date:'Y-m-d' }}">
+  <p class="fw-semibold mb-1">Marcadas: {{ marcadas }} de {{ total }}</p>
+
+  {% for linha in linhas %}
+  <fieldset class="linha-crianca">
+    <legend class="fs-6 fw-semibold mb-2">{{ linha.matricula.crianca.nome }}</legend>
+    <div class="opcoes-presenca">
+      <input type="radio" class="btn-check" name="situacao_{{ linha.matricula.id }}" id="p{{ linha.matricula.id }}" value="presente" {% if linha.situacao == 'presente' %}checked{% endif %}>
+      <label class="btn btn-outline-success" for="p{{ linha.matricula.id }}">✓ Presente</label>
+      <input type="radio" class="btn-check" name="situacao_{{ linha.matricula.id }}" id="f{{ linha.matricula.id }}" value="falta" {% if linha.situacao == 'falta' %}checked{% endif %}>
+      <label class="btn btn-outline-danger" for="f{{ linha.matricula.id }}">✗ Falta</label>
+      <input type="radio" class="btn-check" name="situacao_{{ linha.matricula.id }}" id="j{{ linha.matricula.id }}" value="justificada" {% if linha.situacao == 'justificada' %}checked{% endif %}>
+      <label class="btn btn-outline-warning text-body" for="j{{ linha.matricula.id }}">! Justificada</label>
+    </div>
+  </fieldset>
+  {% empty %}
+  <p>Esta turma ainda não tem crianças matriculadas.</p>
+  {% endfor %}
+
+  {% if linhas %}
+  <button type="submit" class="btn btn-dark btn-salvar mt-3">Salvar chamada</button>
+  {% endif %}
+</form>
+{% endblock %}

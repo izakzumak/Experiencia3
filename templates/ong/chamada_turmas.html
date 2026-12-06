@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Escolher turma{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-2" href="{% url 'inicio' %}">‹ Voltar ao início</a>
+<h1 class="h4 mb-3">Escolha a turma</h1>
+{% if turmas %}
+  <div class="acoes-empilhadas">
+    {% for turma in turmas %}
+      <a class="btn btn-outline-dark btn-menu" href="{% url 'chamada' turma.pk %}">{{ turma }}</a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Você ainda não tem turmas. Peça à gestão da ONG para cadastrar.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Relatório{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-2" href="{% url 'inicio' %}">‹ Voltar ao início</a>
+<h1 class="h4 mb-3">Relatório de atendimento</h1>
+<form method="get" class="mb-4">
+  {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  {% for campo in form %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% for erro in campo.errors %}<div class="text-danger mt-1" role="alert">{{ erro }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-dark btn-salvar">Gerar relatório</button>
+</form>
+
+{% if resultado %}
+  <h2 class="h5">{{ resultado.turma.nome }}: {{ resultado.inicio|date:"d/m/Y" }} a {{ resultado.fim|date:"d/m/Y" }}</h2>
+  <p>Aulas com chamada no período: <strong>{{ resultado.total_aulas }}</strong>. Crianças: <strong>{{ resultado.linhas|length }}</strong>.</p>
+  {% if resultado.total_aulas %}
+  <div class="tabela-rolavel">
+    <table class="table table-bordered align-middle">
+      <thead><tr><th scope="col">Criança</th><th scope="col">Presentes</th><th scope="col">Faltas</th><th scope="col">Justificadas</th><th scope="col">Frequência</th></tr></thead>
+      <tbody>
+        {% for l in resultado.linhas %}
+        <tr><th scope="row">{{ l.crianca }}</th><td>{{ l.presentes }}</td><td>{{ l.faltas }}</td><td>{{ l.justificadas }}</td><td>{{ l.percentual }}%</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Não há chamadas registradas neste período.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}
