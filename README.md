@@ -107,4 +107,4 @@ Implantação em hospedagem para Python: instale `requirements.txt`, rode `pytho
 
 ## Licença
 
-Defina a licença antes de tornar o repositório público.
+Domínio público
