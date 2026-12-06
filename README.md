@@ -116,3 +116,26 @@ Defina a licença antes de tornar o repositório público.
 =======
 Domínio público
 >>>>>>> 86aaaa48aacd78e9d1f08e151e6a9afba90d7de8
+>>>>>>>
+>>>>>>> ## Estrutura do Projeto
+
+O projeto Sal da Terra está organizado em módulos para facilitar a manutenção e a evolução do sistema.
+
+- **config/**: arquivos de configuração e gerenciamento do projeto Django.
+- **contas/**: módulo relacionado ao gerenciamento de contas e permissões de acesso.
+- **ong/**: módulo principal, responsável pelas funcionalidades de gestão da organização.
+- **static/**: arquivos estáticos, como folhas de estilo CSS.
+- **templates/**: modelos HTML utilizados na interface do sistema.
+- **tests/**: testes automatizados para verificar o funcionamento e a segurança das funcionalidades.
+
+## Tecnologias Utilizadas
+
+- Python
+- Django
+- HTML
+- CSS
+- Pytest
+
+## Testes
+
+O projeto possui uma estrutura de testes automatizados para auxiliar na verificação das funcionalidades e na identificação de possíveis problemas durante o desenvolvimento.
