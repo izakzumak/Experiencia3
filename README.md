@@ -2,7 +2,7 @@
 
 MVP web para a ONG Sal da Terra (Petrópolis, RJ). Substitui as fichas de papel de matrícula e presença por um cadastro único de cada criança, uma chamada por turma em poucas telas e um relatório de atendimento gerado dos mesmos registros.
 
-Projeto da Experiência Prática II (Projeto de Software). **Todos os dados de demonstração são fictícios.**
+Projeto da Experiência Prática III (Projeto de Software). **Todos os dados de demonstração são fictícios.**
 =======
 Projeto da Experiência Prática (Disciplina: Projeto de Software). 
 >>>>>>> 86aaaa48aacd78e9d1f08e151e6a9afba90d7de8
